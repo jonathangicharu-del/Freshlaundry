@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshFold Laundry | Premium Wash, Fold & Ironing in Kenya</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Leaflet Map CSS (More reliable CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Watermark Styles */
+        .watermark-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url(''); 
+            background-repeat: repeat;
+            background-size: 250px; 
+            opacity: 0.04; 
+            pointer-events: none; 
+            z-index: 0;
+        }
+        /* Map Styles - Made more robust */
+        #map { 
+            height: 400px; 
+            width: 100%; 
+            z-index: 30; 
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);            background-color: #e5e7eb; /* Gray fallback if map fails */
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-700 antialiased bg-white">
+
+    <!-- The Watermark Layer -->
+    <div class="watermark-bg" id="watermarkLayer"></div>
+
+    <!-- Main Content Wrapper -->
+    <main class="relative z-20">
+
+        <!-- Navigation -->
+        <nav class="bg-white/90 backdrop-blur-sm shadow-sm fixed w-full z-50">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16 items-center">
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-soap text-brand-600 text-2xl mr-2"></i>
+                        <span class="font-bold text-xl text-gray-900">FreshFold</span>
+                    </div>
+                    <div class="hidden md:flex space-x-8">
+                        <a href="#how-it-works" class="text-gray-600 hover:text-brand-600 transition">How it Works</a>
+                        <a href="#services" class="text-gray-600 hover:text-brand-600 transition">Services</a>
+                        <a href="#pricing" class="text-gray-600 hover:text-brand-600 transition">Pricing</a>
+                    </div>
+                    <a href="#schedule" class="bg-brand-600 text-white px-5 py-2 rounded-full font-medium hover:bg-brand-500 transition shadow-md">
+                        Book Pickup
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="pt-32 pb-20 bg-brand-50">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <div class="inline-block bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-wide">
+                        <i class="fa-solid fa-truck mr-1"></i> Free Pickup & Delivery
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-6">
+                        Fresh Laundry, <span class="text-brand-600">Done For You.</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                        Expert washing, folding, and ironing for your clothes, bedsheets, and duvets. We pick up and deliver to your door for <span class="font-bold text-green-600">FREE</span>.
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#schedule" class="bg-brand-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-brand-500 transition shadow-lg text-center">
+                            Schedule Pickup
+                        </a>
+                        <a href="https://wa.me/254713021650" target="_blank" class="bg-green-500 text-white px-8 py-3 rounded-full font-semibold hover:bg-green-600 transition shadow-lg text-center flex items-center justify-center">                            <i class="fa-brands fa-whatsapp text-2xl mr-2"></i> Chat on WhatsApp
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 md:pl-10">
+                    <img src="https://images.unsplash.com/photo-1545173168-9f1947eebb8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Fresh clean laundry" class="rounded-2xl shadow-2xl">
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section id="how-it-works" class="py-20 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">How It Works</h2>
+                <p class="text-gray-600 mb-12 max-w-2xl mx-auto">Getting your laundry done has never been this easy. Just three simple steps.</p>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="p-6">
+                        <div class="w-16 h-16 bg-brand-100 text-brand-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+                            <i class="fa-solid fa-map-pin"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">1. Pin Your Location</h3>
+                        <p class="text-gray-600">Use our interactive map to drop a pin on your exact location, or use the "Locate Me" button.</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="w-16 h-16 bg-brand-100 text-brand-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+                            <i class="fa-solid fa-shirt"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">2. We Clean & Iron</h3>
+                        <p class="text-gray-600">Your clothes, bedsheets, and duvets are washed, neatly folded, or perfectly ironed.</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="w-16 h-16 bg-brand-100 text-brand-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+                            <i class="fa-solid fa-truck-fast"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">3. FREE Delivery</h3>
+                        <p class="text-gray-600">We bring your fresh, clean laundry right back to your doorstep. No delivery fees!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section id="services" class="py-20 bg-gray-50">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Our Services</h2>
+                    <p class="text-gray-600">Tailored cleaning solutions for all your fabrics.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">                    <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition">
+                        <i class="fa-solid fa-jug-detergent text-brand-500 text-3xl mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">Wash & Fold</h3>
+                        <p class="text-sm text-gray-600">Everyday clothes, bedsheets, and duvets washed and neatly folded.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition">
+                        <i class="fa-solid fa-temperature-low text-brand-500 text-3xl mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">Ironing Services</h3>
+                        <p class="text-sm text-gray-600">Crisp, professional ironing for clothes, bedsheets, and duvets.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition">
+                        <i class="fa-solid fa-bed text-brand-500 text-3xl mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">Duvet & Bedding</h3>
+                        <p class="text-sm text-gray-600">Specialized deep cleaning for bulky duvets, comforters, and linens.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition">
+                        <i class="fa-solid fa-building text-brand-500 text-3xl mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">Commercial</h3>
+                        <p class="text-sm text-gray-600">Reliable, bulk laundry and ironing services for local businesses.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing -->
+        <section id="pricing" class="py-20 bg-white">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Simple, Transparent Pricing</h2>
+                <p class="text-green-600 font-bold mb-12 text-lg"><i class="fa-solid fa-gift mr-2"></i> All orders include FREE Pickup & Delivery!</p>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="border border-gray-200 rounded-2xl p-8 hover:border-brand-500 transition text-left">
+                        <h3 class="text-xl font-semibold text-gray-900">Wash & Fold</h3>
+                        <div class="text-4xl font-bold text-brand-600 my-4">50 KSh<span class="text-lg text-gray-500 font-normal">/kg</span></div>
+                        <p class="text-gray-600 mb-6">Perfect for clothes, bedsheets, and lighter duvets. 5 kg minimum.</p>
+                        <ul class="space-y-3 mb-8 text-gray-600">
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Premium eco-friendly detergent</li>
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Neatly folded & sorted</li>
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i> 48-hour turnaround</li>
+                            <li class="font-bold text-green-700"><i class="fa-solid fa-truck mr-2"></i> FREE Pickup & Delivery</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="border-2 border-brand-500 rounded-2xl p-8 relative bg-brand-50 text-left">
+                        <div class="absolute top-0 right-0 bg-brand-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-lg">MOST POPULAR</div>
+                        <h3 class="text-xl font-semibold text-gray-900">Ironing Services</h3>
+                        <div class="text-4xl font-bold text-brand-600 my-4">50 KSh<span class="text-lg text-gray-500 font-normal">/item</span></div>
+                        <p class="text-gray-600 mb-6">Crisp, professional finish for your garments and linens. (Duvets priced by size).</p>
+                        <ul class="space-y-3 mb-8 text-gray-600">
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Shirts, trousers & dresses</li>                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Bedsheets & table linens</li>
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Hung or neatly packed</li>
+                            <li class="font-bold text-green-700"><i class="fa-solid fa-truck mr-2"></i> FREE Pickup & Delivery</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Map & Schedule Section -->
+        <section id="schedule" class="py-20 bg-gray-50">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Schedule Your Free Pickup</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Drop a pin on the map below to show us exactly where to pick up your laundry. You can drag the pin to adjust it!</p>
+                </div>
+
+                <!-- The Map -->
+                <div class="bg-white p-4 rounded-2xl shadow-lg border border-gray-100">
+                    <div id="map">
+                        <!-- Fallback message if map fails to load -->
+                        <div id="map-error" class="hidden flex items-center justify-center h-full text-red-500 font-bold text-center p-4">
+                            Map failed to load. Please check your internet connection or try disabling ad-blockers.
+                        </div>
+                    </div>
+                    
+                    <!-- Map Controls -->
+                    <div class="mt-4 flex flex-col sm:flex-row gap-3">
+                        <button id="locateMe" class="flex-1 bg-brand-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-brand-500 transition flex items-center justify-center">
+                            <i class="fa-solid fa-crosshairs mr-2"></i> Use My Current Location
+                        </button>
+                        <button id="resetMap" class="flex-1 bg-gray-200 text-gray-700 px-4 py-2 rounded-lg font-semibold hover:bg-gray-300 transition flex items-center justify-center">
+                            <i class="fa-solid fa-arrows-rotate mr-2"></i> Reset to Nairobi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Location Details Form -->
+                <div class="mt-8 bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4"><i class="fa-solid fa-location-dot text-brand-600 mr-2"></i> Confirm Your Details</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Latitude</label>
+                            <input type="text" id="lat" readonly class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-50 text-gray-600 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Longitude</label>
+                            <input type="text" id="lng" readonly class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-50 text-gray-600 text-sm">
+                        </div>                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Estate, Road, or Building Name</label>
+                        <input type="text" id="address" placeholder="e.g., Kilimani, Argwings Kodhek Rd, Yaya Centre" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition">
+                    </div>
+
+                    <button id="sendWhatsApp" class="w-full bg-green-500 text-white px-6 py-3 rounded-full font-bold hover:bg-green-600 transition shadow-lg flex items-center justify-center text-lg">
+                        <i class="fa-brands fa-whatsapp text-2xl mr-2"></i> Book Pickup via WhatsApp
+                    </button>
+                    <p class="text-center text-xs text-gray-500 mt-3">This will open WhatsApp and send us your exact map location automatically.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact / CTA -->
+        <section id="contact" class="py-20 bg-brand-900 text-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl font-bold mb-6">Ready for fresh, clean clothes?</h2>
+                <p class="text-brand-100 mb-8 text-lg">Schedule your first pickup today via WhatsApp or give us a call!</p>
+                
+                <div class="flex flex-col sm:flex-row justify-center gap-4 mb-8">
+                    <a href="https://wa.me/254713021650" target="_blank" class="bg-green-500 text-white px-8 py-3 rounded-full font-bold hover:bg-green-600 transition shadow-lg flex items-center justify-center text-lg">
+                        <i class="fa-brands fa-whatsapp text-2xl mr-2"></i> Chat on WhatsApp
+                    </a>
+                    <a href="tel:+254713021650" class="bg-white text-brand-900 px-8 py-3 rounded-full font-bold hover:bg-gray-100 transition shadow-lg flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-phone mr-2"></i> Call 0713 021 650
+                    </a>
+                </div>
+                
+                <p class="text-brand-200 text-sm">
+                    Or email us at: <a href="mailto:jonathanndungu23@gmail.com" class="underline hover:text-white">jonathanndungu23@gmail.com</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-gray-900 text-gray-400 py-8 text-center text-sm">
+            <p>&copy; 2026 FreshFold Laundry. All rights reserved.</p>
+        </footer>
+
+    </main>
+
+    <!-- Floating Watermark Uploader Tool -->
+    <div class="fixed bottom-4 right-4 z-50 bg-white p-3 rounded-lg shadow-xl border border-gray-200 max-w-xs">
+        <label for="watermarkUpload" class="text-xs font-bold text-gray-700 block mb-2 cursor-pointer flex items-center">
+            <i class="fa-solid fa-image text-brand-500 mr-2"></i> Upload Your Watermark Logo:
+        </label>
+        <input type="file" id="watermarkUpload" accept="image/*" class="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 cursor-pointer">
+        <button id="removeWatermark" class="mt-2 text-xs text-red-500 hover:text-red-700 hidden">Remove Watermark</button>    </div>
+
+    <!-- Leaflet Map JS (More reliable CDN) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+
+    <script>
+        // --- WATERMARK LOGIC ---
+        const uploadInput = document.getElementById('watermarkUpload');
+        const watermarkLayer = document.getElementById('watermarkLayer');
+        const removeBtn = document.getElementById('removeWatermark');
+
+        uploadInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    watermarkLayer.style.backgroundImage = url(${event.target.result});
+                    removeBtn.classList.remove('hidden');
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        removeBtn.addEventListener('click', function() {
+            watermarkLayer.style.backgroundImage = url('');
+            uploadInput.value = ''; 
+            this.classList.add('hidden');
+        });
+
+        // --- MAP LOGIC (Wrapped in DOMContentLoaded for safety) ---
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if Leaflet loaded correctly
+            if (typeof L === 'undefined') {
+                document.getElementById('map-error').classList.remove('hidden');
+                return;
+            }
+
+            // Initialize map centered on Nairobi, Kenya
+            const map = L.map('map').setView([-1.2921, 36.8219], 13);
+            
+            // Add OpenStreetMap tiles
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors',
+                maxZoom: 19
+            }).addTo(map);
+
+            // Add a draggable marker
+            let marker = L.marker([-1.2921, 36.8219], {draggable: true}).addTo(map);
+
+            // Function to update the coordinate inputs            function updateCoords(lat, lng) {
+                document.getElementById('lat').value = lat.toFixed(6);
+                document.getElementById('lng').value = lng.toFixed(6);
+            }
+            
+            // Initial update
+            updateCoords(-1.2921, 36.8219);
+
+            // Update coordinates when marker is dragged
+            marker.on('dragend', function(e) {
+                let latlng = marker.getLatLng();
+                updateCoords(latlng.lat, latlng.lng);
+            });
+
+            // Update marker and coordinates when map is clicked
+            map.on('click', function(e) {
+                marker.setLatLng(e.latlng);
+                updateCoords(e.latlng.lat, e.latlng.lng);
+            });
+
+            // "Locate Me" Button Logic
+            document.getElementById('locateMe').addEventListener('click', function() {
+                if (navigator.geolocation) {
+                    this.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Finding...';
+                    navigator.geolocation.getCurrentPosition(function(position) {
+                        let lat = position.coords.latitude;
+                        let lng = position.coords.longitude;
+                        map.setView([lat, lng], 16);
+                        marker.setLatLng([lat, lng]);
+                        updateCoords(lat, lng);
+                        document.getElementById('locateMe').innerHTML = '<i class="fa-solid fa-check mr-2"></i> Location Found!';
+                        setTimeout(() => {
+                            document.getElementById('locateMe').innerHTML = '<i class="fa-solid fa-crosshairs mr-2"></i> Use My Current Location';
+                        }, 3000);
+                    }, function(error) {
+                        console.error("Geolocation error:", error);
+                        alert('Unable to retrieve your location. Please ensure you allowed location access, or pin it manually on the map.');
+                        document.getElementById('locateMe').innerHTML = '<i class="fa-solid fa-crosshairs mr-2"></i> Use My Current Location';
+                    });
+                } else {
+                    alert('Geolocation is not supported by this browser.');
+                }
+            });
+
+            // "Reset Map" Button Logic
+            document.getElementById('resetMap').addEventListener('click', function() {
+                map.setView([-1.2921, 36.8219], 13);
+                marker.setLatLng([-1.2921, 36.8219]);
+                updateCoords(-1.2921, 36.8219);
+            });
+            // "Book via WhatsApp" Button Logic
+            document.getElementById('sendWhatsApp').addEventListener('click', function() {
+                let lat = document.getElementById('lat').value;
+                let lng = document.getElementById('lng').value;
+                let address = document.getElementById('address').value;
+                
+                if (!address) {
+                    alert('Please enter your Estate, Road, or Building name so we can find you easily!');
+                    return;
+                }
+
+                // Format the message
+                let msg = Hi FreshFold! I want to schedule a FREE pickup.\n\n;
+                msg += 📍 *My Location Details:*\n;
+                msg += Address: ${address}\n;
+                msg += Google Maps: https://www.google.com/maps?q=${lat},${lng}\n\n;
+                msg += Please let me know when the rider is on the way!;
+                
+                // Open WhatsApp with the pre-filled message
+                let url = https://wa.me/254713021650?text=${encodeURIComponent(msg)};
+                window.open(url, '_blank');
+            });
+        });
+    </script>
+
+</body>
+</html>
